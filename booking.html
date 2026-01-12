@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองคิว - Dental Clinic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <svg class="decoration-blob blob-top-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FFD54F" d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-5.3C93.5,8.6,82.2,21.5,70.6,31.2C59,40.9,47.1,47.5,35.6,52.8C24.1,58.1,13,62.1,-0.3,62.6C-13.6,63.1,-29.9,60.1,-43.3,53.2C-56.7,46.3,-67.2,35.5,-73.8,22.7C-80.4,9.9,-83.1,-4.9,-78.9,-18.6C-74.7,-32.3,-63.6,-44.9,-51.2,-52.7C-38.8,-60.5,-25.1,-63.5,-11.2,-65.4C2.7,-67.3,16.6,-68.1,30.5,-83.6L44.7,-76.4Z" transform="translate(100 100)" />
+    </svg>
+
+    <div class="container py-5">
+        <div class="main-card">
+            
+            <div class="step-badge">
+                <span id="step-number">01</span>
+                <i class="fa-solid fa-tooth text-warning"></i>
+            </div>
+
+            <div class="text-center mb-4">
+                <h3 id="step-title" class="fw-bold text-uppercase" style="color: var(--dark-text);">ข้อมูลพื้นฐานผู้ป่วย</h3>
+                <p class="text-muted" id="step-subtitle">(Patient Basic Information)</p>
+            </div>
+
+            <form id="bookingForm">
+                
+                <div class="form-step active" id="step1">
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อ-สกุล</label>
+                        <input type="text" class="form-control" id="fullname" placeholder="กรอกชื่อและนามสกุล">
+                        <div class="error-message">กรุณากรอกชื่อ-สกุลให้ครบถ้วน</div>
+                    </div>
+                    <div class="mb-3">
+    <label class="form-label">เบอร์โทรศัพท์มือถือ</label>
+    <input type="tel" class="form-control" id="phone" placeholder="08xxxxxxxx" 
+           maxlength="10" 
+           oninput="this.value = this.value.replace(/[^0-9]/g, '')"> 
+    <div class="error-message">กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">อีเมล</label>
+    <input type="email" class="form-control" id="email" placeholder="example@email.com">
+    <div class="error-message">รูปแบบอีเมลไม่ถูกต้อง (ต้องมี @ และ .com)</div>
+</div>
+                    <div class="mb-3">
+                        <label class="form-label">วัน-เดือน-ปี เกิด</label>
+                        <input type="date" class="form-control" id="dob">
+                        <div class="error-message">กรุณาระบุวันเกิด</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">เพศ</label>
+                        <select class="form-select" id="gender">
+                            <option value="" selected disabled>เลือกเพศ</option>
+                            <option value="male">ชาย</option>
+                            <option value="female">หญิง</option>
+                            <option value="other">ทางเลือก</option>
+                        </select>
+                        <div class="error-message">กรุณาเลือกเพศ</div>
+                    </div>
+                </div>
+
+                <div class="form-step" id="step2">
+                    <div class="mb-3">
+                        <label class="form-label">ประเภทบริการ/การรักษา</label>
+                        <select class="form-select" id="service">
+                            <option value="" selected disabled>เลือกประเภทบริการ</option>
+                            <option value="checkup">ตรวจฟัน/ขูดหินปูน</option>
+                            <option value="filling">อุดฟัน</option>
+                            <option value="extraction">ถอนฟัน</option>
+                            <option value="rootcanal">รักษารากฟัน</option>
+                            <option value="braces">จัดฟัน</option>
+                        </select>
+                        <div class="error-message">กรุณาเลือกบริการ</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ทันตแพทย์ (ไม่ระบุได้)</label>
+                        <input type="text" class="form-control" id="doctor" placeholder="ระบุชื่อหมอ (ถ้ามี)">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary fw-bold">วัน-เดือน-ปี ที่นัดหมาย (จันทร์-ศุกร์ เท่านั้น)</label>
+                        <input type="date" class="form-control" id="appointDate">
+                        <div class="error-message" id="dateError">กรุณาเลือกวันที่ (ห้ามเป็นวันเสาร์-อาทิตย์)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">เวลาที่นัดหมาย</label>
+                        <input type="time" class="form-control" id="appointTime" min="09:00" max="19:00">
+                        <div class="error-message">คลินิกเปิด 09:00 - 19:00 น.</div>
+                    </div>
+                </div>
+
+                <div class="form-step" id="step3">
+    <div class="mb-3">
+        <label class="form-label">อาการหลักที่ต้องการรักษา</label>
+        <textarea class="form-control" id="symptom" rows="2" placeholder="เช่น ปวดฟันกราม, เหงือกบวม"></textarea>
+        <div class="error-message">กรุณาระบุอาการเบื้องต้น</div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label d-block">มีประวัติการแพ้ยาหรือไม่</label>
+        
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="allergyOption" id="allergyNo" value="no" checked onchange="toggleInput('allergy', false)">
+            <label class="form-check-label" for="allergyNo">ไม่มี</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="allergyOption" id="allergyYes" value="yes" onchange="toggleInput('allergy', true)">
+            <label class="form-check-label" for="allergyYes">มี (โปรดระบุ)</label>
+        </div>
+
+        <div class="mt-2" id="allergyInputBox" style="display: none;">
+            <input type="text" class="form-control" id="allergyDetail" placeholder="ระบุชื่อยาที่แพ้">
+            <div class="error-message">กรุณาระบุชื่อยาที่แพ้</div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label d-block">มีโรคประจำตัวหรือไม่</label>
+        
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="diseaseOption" id="diseaseNo" value="no" checked onchange="toggleInput('disease', false)">
+            <label class="form-check-label" for="diseaseNo">ไม่มี</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="diseaseOption" id="diseaseYes" value="yes" onchange="toggleInput('disease', true)">
+            <label class="form-check-label" for="diseaseYes">มี (โปรดระบุ)</label>
+        </div>
+
+        <div class="mt-2" id="diseaseInputBox" style="display: none;">
+            <input type="text" class="form-control" id="diseaseDetail" placeholder="ระบุชื่อโรคประจำตัว">
+            <div class="error-message">กรุณาระบุชื่อโรคประจำตัว</div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">เคยเข้ารับการรักษาที่คลินิกนี้หรือไม่</label>
+        <select class="form-select" id="history">
+            <option value="" selected disabled>กรุณาเลือก</option>
+            <option value="yes">เคย</option>
+            <option value="no">ไม่เคย</option>
+        </select>
+        <div class="error-message">กรุณาเลือกข้อมูล</div>
+    </div>
+</div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" id="prevBtn" onclick="nextPrev(-1)" style="display:none;">
+                        <i class="fa-solid fa-arrow-left me-2"></i> ย้อนกลับ
+                    </button>
+                    <button type="button" class="btn btn-custom ms-auto" id="nextBtn" onclick="nextPrev(1)">
+                        ถัดไป <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <div class="modal fade" id="summaryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 20px; overflow: hidden;">
+      <div class="modal-header bg-warning border-0">
+        <h5 class="modal-title fw-bold"><i class="fa-solid fa-clipboard-list me-2"></i>สรุปข้อมูลการนัดหมาย</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-2"><strong>ชื่อ-สกุล:</strong> <span id="sum-name" class="text-primary"></span></div>
+        <div class="mb-2"><strong>บริการ:</strong> <span id="sum-service"></span></div>
+        <div class="mb-2"><strong>แพทย์:</strong> <span id="sum-doctor"></span></div>
+        <div class="mb-2"><strong>วันที่:</strong> <span id="sum-date" class="text-danger fw-bold"></span></div>
+        <div class="mb-2"><strong>เวลา:</strong> <span id="sum-time" class="text-danger fw-bold"></span></div>
+        <hr>
+        <p class="small text-muted text-center">กรุณาตรวจสอบข้อมูลก่อนยืนยัน</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center pb-4">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">แก้ไข</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="confirmBooking()">ยืนยันการจอง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

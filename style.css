@@ -1,0 +1,166 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+:root {
+    --primary-blue: #76CBF8; /* สีฟ้าพื้นหลัง */
+    --accent-yellow: #FFD54F; /* สีเหลืองตกแต่ง */
+    --dark-text: #0E4D68;    /* สีตัวหนังสือเข้มๆ */
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--primary-blue);
+    font-family: 'Kanit', sans-serif;
+    color: var(--dark-text);
+    overflow-x: hidden; /* ป้องกัน scroll แนวนอนจากของตกแต่ง */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ตกแต่ง Blob (ก้อนสีเหลืองตามมุม) */
+.decoration-blob {
+    position: absolute;
+    z-index: -1;
+}
+.blob-top-left { top: -50px; left: -50px; width: 200px; }
+.blob-top-right { top: -30px; right: -30px; width: 150px; }
+.blob-bottom-left { bottom: -50px; left: -20px; width: 180px; }
+.blob-bottom-right { bottom: -60px; right: -60px; width: 220px; }
+
+/* กล่องข้อความหลัก (White Bubble) */
+.main-card {
+    background: var(--white);
+    border-radius: 50px; /* ความโค้งมนแบบ Bubble */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 3rem;
+    position: relative;
+    max-width: 900px;
+    width: 90%;
+    margin: auto;
+}
+
+/* ทำให้กล่องดูเหมือนกล่องคำพูด (มีหาง) */
+.main-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: 30%;
+    border-width: 20px 20px 0;
+    border-style: solid;
+    border-color: var(--white) transparent;
+    display: block;
+    width: 0;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dark-text);
+}
+
+h2 {
+    font-weight: 600;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+/* ปุ่มกดสไตล์น่ารัก */
+.btn-custom {
+    background-color: var(--accent-yellow);
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background-color: #ffca28;
+    color: var(--dark-text);
+}
+
+/* ตัวการ์ตูนฟัน */
+.tooth-mascot {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.1));
+}
+
+/* --- เพิ่มต่อท้ายไฟล์ style.css เดิม --- */
+
+/* ซ่อน Step ที่ยังไม่ถึง */
+.form-step {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ป้ายบอกเลขหน้า (มุมขวาบน) */
+.step-badge {
+    position: absolute;
+    top: -30px;
+    right: 20px;
+    background-color: var(--white);
+    color: var(--dark-text);
+    width: 80px;
+    height: 90px;
+    border-radius: 0 0 40px 40px; /* ทรงเหมือนฟัน */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 2rem;
+    z-index: 10;
+    border: 3px solid var(--primary-blue);
+}
+
+.step-badge span {
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: #aaa;
+}
+
+/* ปรับแต่ง Input ให้โค้งมนและนุ่มนวล */
+.form-control, .form-select {
+    border-radius: 15px;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    background-color: #f8f9fa;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(118, 203, 248, 0.25);
+}
+
+/* ข้อความแจ้งเตือนสีแดง (Validation) */
+.error-message {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    display: none; /* ซ่อนไว้ก่อน จะโชว์เมื่อ error */
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
